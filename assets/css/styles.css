@@ -744,6 +744,149 @@ main > .section:nth-of-type(7)::after,
 }
 /* <<< v4-motion <<< */
 
+/* >>> v7-colour >>> */
+/* ==========================================================================
+   v7: colour only. Red navbar and CTA band, apricot orange, light-green
+   (sage) and light-greenish (mint) section backgrounds. No layout changes.
+   Contrast (WCAG): cocoa 8.4+ on all three tints, bark 5.2+, rust 5.5+,
+   linen on red 5.6. Terracotta/olive text is swapped for rust/olive-deep
+   wherever it sits directly on a tint.
+   ========================================================================== */
+:root {
+  --red: #8B4420;        /* v7 r5: main dark brown (Viola card) for navbar + CTA band */
+  --red-deep: #6E3418;   /* hover / active on brown; small text on tints */
+  --orange: #F8DA6B;     /* v7 r6: clear yellow (was golden #F3CB7E); cocoa 9.8, dark green 5.6 */
+  --peach: #FBE1CC;      /* light peach (reference background glow) */
+  --brown: #8B4420;      /* reference brown arch: linen 6.6 */
+  --sage-card: #BDCDA2;  /* reference sage card */
+  --sage: #C3D39C;       /* light green */
+  --mint: #DDE6C6;       /* light greenish */
+  --green-deep: #3F5A2A; /* main dark green: About card + event cards (linen 7.2) */
+  --orange-soft: #F7D9A0; /* small text/icons on dark green 5.7 / brown 5.2 */
+  --orange-text: #6B2E14; /* small text on yellow: 6.7 */
+}
+
+/* Section tints (waves pick up --bg automatically) */
+.section--orange, .newsletter-section { --bg: var(--orange); }
+.section--sage { --bg: var(--sage); }
+.section--mint { --bg: var(--mint); }
+.section--red  { --bg: var(--red); }
+
+/* Text that sits directly on a tint: darker brand shades for AA contrast */
+.section--orange .eyebrow, .newsletter-section .eyebrow, .section--sage .eyebrow, .about-wrap .eyebrow,
+.section--orange .tagline:not(.tagline--olive):not(.tagline--ochre),
+.section--sage .tagline:not(.tagline--olive):not(.tagline--ochre) { color: var(--red-deep); }
+.section--orange .eyebrow--olive, .section--sage .eyebrow--olive,
+.section--orange .tagline--olive, .section--sage .tagline--olive { color: var(--olive-deep); }
+.section--orange .eyebrow--ochre, .section--orange .tagline--ochre { color: var(--orange-text); }
+.section--orange .btn--ghost, .section--sage .btn--ghost, .section--mint .btn--ghost,
+.about-wrap .btn--ghost { --btn-bg-hover: var(--linen); }
+.newsletter-section .req, .newsletter-section .field-error { color: var(--red-deep); }
+
+/* Decorations: deeper tints so they still read on the coloured blocks */
+.section--orange .deco-blob, .newsletter-section .deco-blob { background: #FBE7A2; }
+.section--sage .deco-blob { background: #B3C68E; }
+.section--peach { --bg: var(--peach); }
+.section--peach .deco-blob { background: #F6CBA8; }
+
+/* ---------- Navbar: main red ---------- */
+.site-header {
+  --focus: var(--cream);
+  background: rgba(139, 68, 32, 0.97);
+  border-bottom-color: rgba(62, 42, 32, .18);
+  color: var(--linen);
+}
+.site-header.is-scrolled { box-shadow: 0 6px 20px rgba(62, 42, 32, .22); }
+.menu-toggle { background: var(--red-deep); color: var(--linen); }
+.menu-toggle:hover { background: #6A2A1D; }
+.mobile-sheet { border-top-color: rgba(251, 245, 236, .25); }
+.mobile-sheet a:not(.btn) { color: var(--linen); }
+.mobile-sheet a:not(.btn):hover, .mobile-sheet a[aria-current]:not(.btn) { background: var(--red-deep); }
+.site-header .btn {
+  --btn-bg: var(--linen); --btn-bg-hover: var(--sand); --btn-fg: var(--red-deep);
+  box-shadow: 0 4px 14px rgba(62, 42, 32, .22);
+}
+@media (min-width: 980px) {
+  .nav-desktop a { color: var(--linen); }
+  .nav-desktop a:hover,
+  .nav-desktop .is-active, .nav-desktop [aria-current] { background: var(--red-deep); }
+  .nav-desktop .is-active, .nav-desktop [aria-current] { box-shadow: inset 0 0 0 1px rgba(251, 245, 236, .3); }
+}
+
+/* ---------- About Grownish card: main dark green ---------- */
+.about-wrap { --focus: var(--cream); background: var(--green-deep); color: var(--cream); box-shadow: var(--shadow-lift); }
+.about-wrap h2 { color: var(--linen); }
+.about-wrap .eyebrow { color: var(--orange-soft); }
+.about-wrap .about-values li { color: var(--cocoa); }
+.about-wrap .btn--ghost { --btn-fg: var(--linen); --btn-bg-hover: #2F4420; border-color: var(--linen); }
+
+/* ---------- Events: deep-green card, orange date panel ---------- */
+.event-card { --focus: var(--cream); background: var(--green-deep); color: var(--cream); box-shadow: var(--shadow-lift); }
+.event-card h3 { color: var(--linen); }
+.event-card .muted, .event-card .event-facts s { color: var(--cream); }
+.event-card .event-date { color: var(--cocoa); }
+.event-card .event-date .year { color: var(--bark); }
+.event-card .event-facts .icon { color: var(--orange-soft); }
+.event-card .btn { --btn-bg: var(--orange); --btn-bg-hover: var(--orange-soft); --btn-fg: var(--cocoa); box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.event-card .btn--ghost { --btn-bg: transparent; --btn-bg-hover: #2F4420; --btn-fg: var(--linen); border-color: var(--linen); }
+.event-date { background: var(--orange); }
+.event-date .month { color: var(--orange-text); }
+.event-status { background: var(--linen); }
+
+/* ---------- CTA band: main red ---------- */
+.section--red { --focus: var(--cream); color: var(--linen); }
+.section--red h2 { color: var(--linen); }
+.section--red .eyebrow { color: var(--orange-soft); }
+.section--red .lead { color: var(--cream); }
+.section--red .btn {
+  --btn-bg: var(--linen); --btn-bg-hover: var(--sand); --btn-fg: var(--red-deep);
+  box-shadow: 0 6px 18px rgba(62, 42, 32, .25);
+}
+.section--red .btn--ghost {
+  --btn-bg: transparent; --btn-bg-hover: var(--red-deep); --btn-fg: var(--linen);
+  border-color: var(--linen); box-shadow: none;
+}
+.section--red .deco-blob { background: #A05530; opacity: .6; }
+.section--red .deco-ring, .section--red .deco-ring::after { border-color: rgba(251, 245, 236, .45); }
+.section--red .deco-dots { background-image: radial-gradient(circle, rgba(251, 245, 236, .8) 1.4px, transparent 1.9px); }
+.section--red .deco-sprout { stroke: var(--linen); }
+/* A light echo wave over the red band reads as a muddy pink stripe: keep it faint */
+.section--red + .section::after { opacity: .15; }
+/* Coach cards on the red Coaches section keep their own colours and buttons */
+.section--red .coach { color: var(--cocoa); }
+.section--red .coach .btn { --btn-bg: var(--terracotta); --btn-bg-hover: var(--rust); --btn-fg: var(--linen); box-shadow: 0 4px 14px rgba(62, 42, 32, .18); }
+.section--red .coach .btn--olive { --btn-bg: var(--olive); --btn-bg-hover: var(--olive-deep); }
+.section--red .coach .btn--ghost { --btn-bg: transparent; --btn-bg-hover: var(--sand); --btn-fg: var(--cocoa); border-color: var(--cocoa); box-shadow: none; }
+.section--red .coach { box-shadow: 0 14px 34px rgba(62, 42, 32, .25); }
+
+/* ---------- A little more pop ---------- */
+.hero {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(244, 174, 120, .45), transparent 70%),
+    var(--linen);
+}
+.card, .coach, .belief, .ways li, .panel--linen { box-shadow: 0 10px 28px rgba(62, 42, 32, .11); }
+
+/* Orange blocks: bark/rust drop below 4.5 here, so muted text goes cocoa
+   and red labels go deep brown */
+.section--orange :is(.lead, .muted, .hint),
+.newsletter-section :is(.lead, .muted, .hint, .check) { color: var(--cocoa); }
+.section--orange .eyebrow:not(.eyebrow--olive),
+.section--orange .tagline:not(.tagline--olive) { color: var(--orange-text); }
+
+/* ---------- Coach cards: reference brown + sage pair ---------- */
+.coach--brown { --focus: var(--cream); background: var(--brown); color: var(--cream); }
+.coach--brown h3 { color: var(--linen); }
+.coach--brown .role, .coach--brown .intro { color: var(--cream); }
+.coach--brown .btn { --btn-bg: var(--linen); --btn-bg-hover: var(--sand); --btn-fg: var(--orange-text); box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.coach--brown .btn--ghost { --btn-bg: transparent; --btn-bg-hover: #6E3418; --btn-fg: var(--linen); border-color: var(--linen); box-shadow: none; }
+.coach--sage { background: var(--sage-card); }
+.coach--sage .role { color: var(--cocoa); }
+.coach--sage .monogram--olive { background: var(--linen); }
+.coach--sage .btn--ghost { --btn-bg-hover: var(--linen); }
+
+/* <<< v7-colour <<< */
+
 /* ---------- User preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
