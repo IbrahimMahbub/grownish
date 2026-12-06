@@ -1,2 +1,1 @@
-# grownish
-grownish website
+# Grownish website: (grownish.net)
